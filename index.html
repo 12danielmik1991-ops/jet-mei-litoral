@@ -5628,7 +5628,7 @@ const RT_APPS = ['JET Android','JET iOS','LATAM','—'];
 // Сутки считаем по Сан-Паулу (UTC−3), а не по часовому поясу зрителя.
 function rtTodayBRT(){
   const d = new Date();
-  return new Date(d.getTime() + d.getTimezoneOffset()*60000 - 3*3600000)
+  return new Date(d.getTime() - 3*3600000)  // epoch уже UTC: поправка на пояс зрителя давала UTC-дату (после 21:00 BRT — «завтра»)
     .toISOString().slice(0,10);
 }
 const rtState = {city:'all', date:null, period:'all', sub:true, nosub:true};
