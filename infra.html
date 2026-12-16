@@ -674,7 +674,7 @@ async function loadLive(){
 window.__drawLive = drawLive;
 // ── Циклаж: пересчёты баз логистики из бота (Gist ciclagem.json) ──
 const CIC_URL = 'https://gist.githubusercontent.com/12danielmik1991-ops/54c012a98e6d8f34986afca9d76f3539/raw/ciclagem.json';
-const CIC_CITY = {PG:'Praia Grande',GR:'Guarujá',KG:'Caraguatatuba',IB:'Ilhabela',UB:'Ubatuba',BR:'Bertioga',IT:'Itanhaém',MN:'Mongaguá',PE:'Peruíbe',SJ:'São José dos Campos',CP:'Campinas',SO:'Sorocaba',CJ:'Campos do Jordão',RP:'Ribeirão Pires'};
+const CIC_CITY = {PG:'Praia Grande',GR:'Guarujá',KG:'Caraguatatuba',IB:'Ilhabela',UB:'Ubatuba',BR:'Bertioga',IT:'Itanhaém',MN:'Mongaguá',PE:'Peruíbe',SJ:'São José dos Campos',CP:'Campinas',SO:'Sorocaba',CJ:'Campos do Jordão',CC:'Caçapava',RP:'Ribeirão Pires'};
 const cicNf = x => x == null ? '—' : Number(x).toLocaleString('pt-BR');
 const cicAgo = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? m + ' мин назад' : m < 1440 ? Math.round(m/60) + ' ч назад' : Math.round(m/1440) + ' дн назад'; };
 function drawCic(d){

@@ -1274,11 +1274,11 @@ function logout(){localStorage.removeItem(SESSION_KEY);location.reload();}
 }catch(e){}})();
 
 // ── DATA ─────────────────────────────────────────────
-const CITIES=['PG','GR','KG','IB','UB','MN','BR','IT','PE','SO','SJ','CP','CJ'];
+const CITIES=['PG','GR','KG','IB','UB','MN','BR','IT','PE','SO','SJ','CP','CJ','CC'];
 const TASK_GOAL=45; // норма действий за смену: ≥ зелёный, < оранжевый
-const CITY_NAMES={PG:'Praia Grande',GR:'Guarujá',KG:'Caraguatatuba',IB:'Ilhabela',UB:'Ubatuba',MN:'Mongaguá',BR:'Bertioga',IT:'Itanhaém',PE:'Peruíbe',SO:'Sorocaba',SJ:'São José dos Campos',CP:'Campinas',CJ:'Campos do Jordão'};
+const CITY_NAMES={PG:'Praia Grande',GR:'Guarujá',KG:'Caraguatatuba',IB:'Ilhabela',UB:'Ubatuba',MN:'Mongaguá',BR:'Bertioga',IT:'Itanhaém',PE:'Peruíbe',SO:'Sorocaba',SJ:'São José dos Campos',CP:'Campinas',CJ:'Campos do Jordão',CC:'Caçapava'};
 // Подкластеры: побережье и интерьер — один общий кластер, но разбивка нужна для группировок.
-const SUBCLUSTER={PG:'lit',GR:'lit',KG:'lit',IB:'lit',UB:'lit',MN:'lit',BR:'lit',IT:'lit',PE:'lit',SO:'int',SJ:'int',CP:'int',CJ:'int'};
+const SUBCLUSTER={PG:'lit',GR:'lit',KG:'lit',IB:'lit',UB:'lit',MN:'lit',BR:'lit',IT:'lit',PE:'lit',SO:'int',SJ:'int',CP:'int',CJ:'int',CC:'int'};
 // Написания из источников, которые не совпадают с CITY_NAMES буква в букву.
 const CITY_ALIASES={'sao jose dos campos':'SJ','s jose dos campos':'SJ','sjc':'SJ','campos do jordao':'CJ','sorocaba':'SO','campinas':'CP'};
 // Глобальный резолвер: полное имя/код города → наш код (или null если НЕ наш город).
