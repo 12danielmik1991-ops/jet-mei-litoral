@@ -1958,8 +1958,8 @@ async function doCancelSlot(id){
 //  значение — R$/ação. Ставка зависит и от города, и от дня (выходные дороже),
 //  поэтому вручную её в панели больше не задают: подставляется из таблицы.
 // ══════════════════════════════════════════════════════════════════════
-const PRICE_SHEET_ID='1BMwn5kkDwrMjlxYkHYbtm4h4f9Yy5Il5wMhU-_-NSso';
-const PRICE_GIDS={SCOUT:'1789943004',CHARGER:'690919185'};
+// Источник — новая книга MEI (11wi9…): сервер каждые 10 мин выгружает её листы в JSON.
+// Старая книга 1BMwn5kkDwrMjlxYkHYbtm4h4f9Yy5Il5wMhU-_-NSso — не источник.
 let priceTable={SCOUT:{},CHARGER:{}};     // tipo → код города → {iso: число}
 let priceState={loaded:false,error:null,at:null};
 
@@ -1994,12 +1994,12 @@ async function loadPrices(force){
   if(priceState.loaded&&!force)return priceTable;
   const out={SCOUT:{},CHARGER:{}};
   try{
-    for(const tipo of Object.keys(PRICE_GIDS)){
-      const url=`https://docs.google.com/spreadsheets/d/${PRICE_SHEET_ID}/gviz/tq?tqx=out:csv&gid=${PRICE_GIDS[tipo]}&_=${Date.now()}`;
-      const r=await fetch(url,{cache:'no-store'});
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      const rows=_priceCsv(await r.text());
-      if(!rows.length)throw new Error('лист пуст');
+    const r=await fetch('https://maps.jetmd.online/mei_rates.json?_='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    for(const tipo of ['SCOUT','CHARGER']){
+      const rows=data[tipo];
+      if(!rows||!rows.length)throw new Error('лист пуст');
       const head=rows[0];
       const cols=[];
       for(let i=1;i<head.length;i++){
